@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="NOVA ARC 공식 사이트 — 차세대 우주 액션 MMO의 소식, 라인업, 이벤트, 다운로드 안내.">
+<meta name="theme-color" content="#0c1322">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1322'/%3E%3Cpath d='M6 22 L16 8 L26 22 Z' fill='%23f2a541'/%3E%3C/svg%3E">
 <title>NOVA ARC · 공식 사이트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,6 +255,10 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
 .lift:hover::after{opacity:1}
 .lift:active{translate:0 -2px;transition-duration:.15s}
 
+/* ---------- keyboard focus (visible for all interactive UI) ---------- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:999px}
+.cats a:focus-visible,.util-links a:focus-visible{border-radius:0}
+
 /* ---------- reveal baseline (JS scrubs these in both directions) ---------- */
 [data-reveal]{opacity:0;will-change:transform,opacity,filter}
 [data-expand]{width:60%}
@@ -315,14 +323,14 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
       <div class="util-links">
         <a href="#signup">로그인</a><i></i>
         <a href="#signup">회원가입</a><i></i>
-        <a href="#top">KR</a><i></i>
-        <a href="#top">EN</a>
+        <button type="button" data-toast="언어 전환은 준비 중입니다 (데모)">KR</button><i></i>
+        <button type="button" data-toast="언어 전환은 준비 중입니다 (데모)">EN</button>
       </div>
     </div>
   </div>
   <div class="main-bar">
     <a class="logo" href="#top">NOVA<span>ARC</span></a>
-    <nav class="cats">
+    <nav class="cats" aria-label="주요 메뉴">
       <a href="#games">게임 소개</a>
       <a href="#world">월드</a>
       <a href="#news">뉴스</a>
@@ -343,7 +351,7 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
   <div class="hero-stage">
     <div class="hero-frame glass" id="heroFrame">
       <img class="art" src="images/hero.jpg" alt="NOVA ARC 키 아트">
-      <canvas class="fx" data-fx="grid"></canvas>
+      <canvas aria-hidden="true" class="fx" data-fx="grid"></canvas>
       <div class="hero-content" id="heroContent">
         <p class="eyebrow">SEASON 2026 · OPEN BETA</p>
         <h1>NOVA ARC</h1>
@@ -395,7 +403,7 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
       <article class="card" data-reveal data-group="games" data-cat="racing">
         <div class="card-inner glass" data-tilt>
           <img class="art" src="images/racing.jpg" alt="STELLAR DRIFT">
-          <canvas class="fx" data-fx="orbs"></canvas>
+          <canvas aria-hidden="true" class="fx" data-fx="orbs"></canvas>
           <div class="card-body"><span class="tag">2026 · RACING</span><h3>STELLAR DRIFT</h3><p>우주 레이싱 · 중력을 거스르는 질주</p>
             <div class="card-actions"><button class="sq-btn primary" data-toast="사전 예약 완료 (데모)">사전 예약</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
         </div>
@@ -403,7 +411,7 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
       <article class="card" data-reveal data-group="games" data-cat="action">
         <div class="card-inner glass" data-tilt>
           <img class="art" src="images/action.jpg" alt="ECHO RUNNER">
-          <canvas class="fx" data-fx="particles"></canvas>
+          <canvas aria-hidden="true" class="fx" data-fx="particles"></canvas>
           <div class="card-body"><span class="tag">2026 · ACTION</span><h3>ECHO RUNNER</h3><p>리듬 액션 · 소리를 따라 달려라</p>
             <div class="card-actions"><button class="sq-btn primary" data-toast="무료 플레이 시작 (데모)">무료 플레이</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
         </div>
@@ -411,7 +419,7 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
       <article class="card" data-reveal data-group="games" data-cat="rpg">
         <div class="card-inner glass" data-tilt>
           <img class="art" src="images/rpg.jpg" alt="VOID FORGE">
-          <canvas class="fx" data-fx="waves"></canvas>
+          <canvas aria-hidden="true" class="fx" data-fx="waves"></canvas>
           <div class="card-body"><span class="tag">2027 · RPG</span><h3>VOID FORGE</h3><p>크래프팅 RPG · 허공에서 무기를 벼리다</p>
             <div class="card-actions"><button class="sq-btn primary" data-toast="사전 등록 완료 (데모)">사전 등록</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
         </div>
@@ -419,7 +427,7 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
       <article class="card" data-reveal data-group="games" data-cat="strategy">
         <div class="card-inner glass" data-tilt>
           <img class="art" src="images/strategy.jpg" alt="PIXEL KNIGHTS">
-          <canvas class="fx" data-fx="grid"></canvas>
+          <canvas aria-hidden="true" class="fx" data-fx="grid"></canvas>
           <div class="card-body"><span class="tag">2027 · STRATEGY</span><h3>PIXEL KNIGHTS</h3><p>실시간 전략 · 도트 왕국의 전쟁</p>
             <div class="card-actions"><button class="sq-btn primary" data-toast="사전 등록 완료 (데모)">사전 등록</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
         </div>
@@ -427,7 +435,7 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
       <article class="card" data-reveal data-group="games" data-cat="puzzle">
         <div class="card-inner glass" data-tilt>
           <img class="art" src="images/puzzle.jpg" alt="PRISM NOVA">
-          <canvas class="fx" data-fx="particles"></canvas>
+          <canvas aria-hidden="true" class="fx" data-fx="particles"></canvas>
           <div class="card-body"><span class="tag">2026 · PUZZLE</span><h3>PRISM NOVA</h3><p>빛을 굴절시켜 길을 여는 퍼즐</p>
             <div class="card-actions"><button class="sq-btn primary" data-toast="무료 플레이 시작 (데모)">무료 플레이</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
         </div>
@@ -435,7 +443,7 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
       <article class="card" data-reveal data-group="games" data-cat="strategy">
         <div class="card-inner glass" data-tilt>
           <img class="art" src="images/tactics.jpg" alt="ORBIT TACTICS">
-          <canvas class="fx" data-fx="waves"></canvas>
+          <canvas aria-hidden="true" class="fx" data-fx="waves"></canvas>
           <div class="card-body"><span class="tag">2028 · TACTICS</span><h3>ORBIT TACTICS</h3><p>궤도 위에서 펼치는 턴제 전술</p>
             <div class="card-actions"><button class="sq-btn primary" data-toast="사전 등록 완료 (데모)">사전 등록</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
         </div>
@@ -449,7 +457,7 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
   <div class="wrap">
     <div class="expand glass" data-expand>
       <img class="art" src="images/world.jpg" alt="NOVA 유니버스">
-      <canvas class="fx" data-fx="waves"></canvas>
+      <canvas aria-hidden="true" class="fx" data-fx="waves"></canvas>
       <div class="showcase-text">
         <span class="tag">WORLD</span>
         <h2>하나의 우주, 무한한 항로</h2>
@@ -544,17 +552,17 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
     </div>
     <div class="store">
       <div class="store-card glass" data-reveal>
-        <div class="store-art"><canvas class="fx" data-fx="grid"></canvas></div>
+        <div class="store-art"><canvas aria-hidden="true" class="fx" data-fx="grid"></canvas></div>
         <div class="store-body"><span class="tag">PC</span><h3>PC 클라이언트</h3><p>Windows 10 이상 · 권장 사양 GTX 1660 이상</p>
           <div class="row"><button class="sq-btn primary" data-toast="PC 클라이언트 다운로드 시작 (데모)">다운로드</button><button class="sq-btn ghost" data-toast="사양 안내 (데모)">사양 보기</button></div></div>
       </div>
       <div class="store-card glass" data-reveal>
-        <div class="store-art"><canvas class="fx" data-fx="particles"></canvas></div>
+        <div class="store-art"><canvas aria-hidden="true" class="fx" data-fx="particles"></canvas></div>
         <div class="store-body"><span class="tag">MOBILE</span><h3>모바일 앱</h3><p>Android · iOS 동시 지원, 클라우드 세이브 연동</p>
           <div class="row"><button class="sq-btn primary" data-toast="모바일 앱 스토어로 이동 (데모)">앱 받기</button><button class="sq-btn ghost" data-toast="QR 코드 표시 (데모)">QR 코드</button></div></div>
       </div>
       <div class="store-card glass" data-reveal>
-        <div class="store-art"><canvas class="fx" data-fx="orbs"></canvas></div>
+        <div class="store-art"><canvas aria-hidden="true" class="fx" data-fx="orbs"></canvas></div>
         <div class="store-body"><span class="tag">SHOP</span><h3>공식 굿즈 샵</h3><p>아트북, 사운드트랙, 한정 피규어를 만나보세요.</p>
           <div class="row"><button class="sq-btn primary" data-toast="굿즈 샵으로 이동 (데모)">샵 방문</button><button class="sq-btn ghost" data-toast="장바구니에 담김 (데모)">장바구니</button></div></div>
       </div>
@@ -603,17 +611,17 @@ footer .wrap{padding-top:44px;padding-bottom:44px}
     </div>
     <div class="media">
       <figure class="tile glass" data-reveal data-tilt>
-        <canvas class="fx" data-fx="orbs"></canvas>
+        <canvas aria-hidden="true" class="fx" data-fx="orbs"></canvas>
         <span class="play">▶ LOOP</span>
         <figcaption>Trailer · Nebula Flight</figcaption>
       </figure>
       <figure class="tile glass" data-reveal data-tilt>
-        <canvas class="fx" data-fx="particles"></canvas>
+        <canvas aria-hidden="true" class="fx" data-fx="particles"></canvas>
         <span class="play">▶ LOOP</span>
         <figcaption>Gameplay · Starfall</figcaption>
       </figure>
       <figure class="tile glass" data-reveal data-tilt>
-        <canvas class="fx" data-fx="grid"></canvas>
+        <canvas aria-hidden="true" class="fx" data-fx="grid"></canvas>
         <span class="play">▶ LOOP</span>
         <figcaption>Concept · Void Grid</figcaption>
       </figure>
