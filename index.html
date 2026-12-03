@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA ARC · 공식 사이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060812;
+  --text:#eef1ff;
+  --muted:#9ba4c9;
+  --accent:#8b6bff;
+  --accent-2:#22e4ff;
+  --accent-3:#ff6bd6;
+  --stroke:rgba(255,255,255,.14);
+  --glass-1:rgba(255,255,255,.10);
+  --glass-2:rgba(255,255,255,.03);
+  --radius:24px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{
+  color:var(--text);
+  font-family:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;overflow-x:hidden;background:var(--bg);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- ambient background (glass needs something to refract) ---------- */
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:
+    radial-gradient(1000px 700px at 85% -10%,rgba(139,107,255,.35),transparent 60%),
+    radial-gradient(900px 700px at -10% 60%,rgba(34,228,255,.2),transparent 60%),
+    radial-gradient(900px 900px at 110% 110%,rgba(255,107,214,.16),transparent 60%),
+    var(--bg);}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 20s ease-in-out infinite alternate}
+.b1{width:42vw;height:42vw;background:var(--accent);top:-12vw;left:-6vw}
+.b2{width:34vw;height:34vw;background:var(--accent-2);top:45vh;right:-8vw;animation-duration:26s}
+.b3{width:30vw;height:30vw;background:var(--accent-3);bottom:-12vw;left:32vw;animation-duration:30s}
+@keyframes drift{to{transform:translate(5vw,-6vh) scale(1.15)}}
+
+/* ---------- glass system ---------- */
+.glass{
+  background:linear-gradient(145deg,var(--glass-1),var(--glass-2));
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
+  backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--stroke);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 80px -20px rgba(0,0,0,.6);
+  border-radius:var(--radius);
+}
+.btn,.sq-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 24px;border-radius:999px;
+  font-weight:700;font-size:14px;letter-spacing:.02em;white-space:nowrap;
+  transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s;}
+.btn:hover,.sq-btn:hover{filter:brightness(1.06)}
+.sq-btn.primary,.btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#06101c;box-shadow:0 10px 30px -8px rgba(139,107,255,.6)}
+.sq-btn.ghost,.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--stroke)}
+.sq-btn.ghost:hover,.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.sq-btn.line{border:1px solid var(--accent-2);color:var(--accent-2);background:transparent}
+.sq-btn.line:hover{background:rgba(34,228,255,.12)}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.18em;font-family:Orbitron,sans-serif;
+  background:rgba(255,255,255,.08);border:1px solid var(--stroke);color:var(--accent-2)}
+
+/* ---------- full-width header: utility row + category bar ---------- */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(8,11,24,.72);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border-bottom:1px solid var(--stroke);transition:background .4s}
+.util{height:34px;overflow:hidden;transition:height .4s var(--ease);border-bottom:1px solid var(--stroke);font-size:12px;color:var(--muted)}
+.util-inner{height:100%;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 24px}
+.util-links{display:flex;gap:18px;align-items:center}
+.util-links a:hover{color:var(--text)}
+.util-links i{display:none}
+.main-bar{height:64px;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;transition:height .4s var(--ease)}
+.logo{display:flex;align-items:center;padding:0 28px;font-family:Orbitron,sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em}
+.logo span{color:var(--accent-2)}
+.cats{display:flex;height:100%;min-width:0}
+.cats a{flex:1 1 0;display:flex;align-items:center;justify-content:center;padding:0 10px;font-size:15px;font-weight:500;color:var(--muted);
+  position:relative;transition:color .3s,background .3s;white-space:nowrap}
+.cats a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent-2);transform:scaleX(0);transition:transform .4s var(--ease)}
+.cats a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.cats a:hover::after{transform:scaleX(1)}
+.head-cta{display:flex;align-items:center;gap:8px;padding:0 14px}
+.head-cta .sq-btn{height:42px;padding:0 24px;border-radius:999px;transform:none}
+.head-cta .sq-btn:hover{transform:none;filter:brightness(1.1)}
+.head-cta .sq-btn.ghost{border:1px solid var(--stroke);background:transparent}
+.site-header.scrolled .util{height:0;border-bottom-color:transparent}
+.site-header.scrolled .main-bar{height:56px}
+
+/* ---------- full-bleed quick bar (under hero) ---------- */
+.quick-bar{display:flex;gap:12px;width:100%;padding:0 6vw;
+  background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.quick-bar a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:22px 10px;text-align:center;
+  font-weight:700;font-size:15px;border:1px solid var(--stroke);border-radius:24px;background:rgba(255,255,255,.04);transition:background .3s,color .3s}
+.quick-bar a small{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.18em;color:var(--accent-2);font-weight:600}
+.quick-bar a:hover{background:linear-gradient(0deg,rgba(139,107,255,.25),rgba(34,228,255,.08));color:#fff}
+
+/* ---------- full-bleed category filter bar ---------- */
+.cat-bar{display:flex;width:100%;margin-bottom:48px;
+  background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.cat-bar button{flex:1 1 0;height:56px;font-size:15px;font-weight:500;color:var(--muted);
+  position:relative;transition:color .3s,background .3s}
+.cat-bar button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent-2);transform:scaleX(0);transition:transform .4s var(--ease)}
+.cat-bar button:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.cat-bar button.active{color:var(--text);font-weight:700;background:rgba(34,228,255,.06)}
+.cat-bar button.active::after{transform:scaleX(1)}
+
+/* ---------- hero: scroll-linked expanding glass frame ---------- */
+.hero-track{height:230vh;position:relative}
+.hero-stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden;padding-top:98px}
+.hero-frame{position:relative;width:72vw;height:min(68vh,660px);overflow:hidden;will-change:width,border-radius}
+.hero-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:linear-gradient(180deg,rgba(6,8,18,0) 40%,rgba(6,8,18,.6))}
+.hero-content h1{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(56px,11vw,150px);line-height:1;letter-spacing:.04em;
+  background:linear-gradient(90deg,#fff,#c3b5ff 45%,#7ef3ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 40px rgba(139,107,255,.45))}
+.lead{margin:18px 0 30px;color:var(--muted);font-size:clamp(15px,1.6vw,19px)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.eyebrow{font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:.3em;color:var(--accent-2)}
+.scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;font-size:11px;color:var(--muted);letter-spacing:.18em;font-family:Orbitron,sans-serif}
+.scroll-hint::after{content:"";display:block;margin:8px auto 0;width:1px;height:26px;background:linear-gradient(var(--accent-2),transparent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+
+/* ---------- canvas "motion" layers (GIF-like loops) ---------- */
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-frame .fx{z-index:0}
+
+/* ---------- sections ---------- */
+.section{padding:120px 0;position:relative}
+.wrap{max-width:1280px;margin:0 auto;padding:0 6vw}
+.section-head{margin-bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(32px,4.5vw,56px);font-weight:900;margin:14px 0 8px;letter-spacing:-.01em}
+.section-head p{color:var(--muted)}
+.more{font-size:14px;font-weight:700;color:var(--accent-2);display:inline-flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--accent-2)}
+.more:hover{color:#fff;border-color:#fff}
+
+/* games */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{will-change:transform,opacity,filter}
+.card-inner{position:relative;height:360px;overflow:hidden;transition:transform .5s var(--ease);transform-style:preserve-3d;display:flex;flex-direction:column}
+.card-inner::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.2),transparent 55%);opacity:0;transition:opacity .4s}
+.card-inner:hover::before{opacity:1}
+.card-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px;background:linear-gradient(0deg,rgba(6,8,18,.9),transparent)}
+.card-body h3{font-family:Orbitron,sans-serif;font-size:20px;font-weight:900;margin:8px 0 4px}
+.card-body p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.card-actions{display:flex;gap:8px}
+.card-actions .sq-btn{height:38px;padding:0 14px;font-size:13px;flex:1}
+.hide{display:none!important}
+
+/* expanding showcase */
+.expand{position:relative;width:60%;height:min(68vh,580px);margin:0 auto;overflow:hidden;will-change:width,border-radius}
+.showcase-text{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:48px;
+  background:linear-gradient(0deg,rgba(6,8,18,.85),transparent 62%)}
+.showcase-text h2{font-size:clamp(28px,4vw,50px);font-weight:900;margin:12px 0}
+.showcase-text p{color:var(--muted);max-width:560px;margin-bottom:22px}
+.showcase-text .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* news */
+.news{display:grid;gap:12px}
+.news a{display:grid;grid-template-columns:110px 90px 1fr auto;align-items:center;gap:20px;padding:22px 26px;border:1px solid var(--stroke);border-radius:20px;background:rgba(255,255,255,.03);
+  transition:background .4s,padding .4s var(--ease)}
+.news a:hover{background:rgba(255,255,255,.05);padding-left:30px}
+.news .kind{font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.12em;color:var(--accent-2)}
+.news strong{font-size:16px;font-weight:500}
+.news time{color:var(--muted);font-size:13px;white-space:nowrap;font-family:Orbitron,sans-serif}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.event{display:flex;flex-direction:column;padding:26px;min-height:260px;gap:12px}
+.event h3{font-size:19px;font-weight:700}
+.event p{color:var(--muted);font-size:14px;flex:1}
+.event .d-day{font-family:Orbitron,sans-serif;font-size:12px;color:var(--accent-3);letter-spacing:.12em}
+.event .row{display:flex;gap:8px;margin-top:8px}
+.event .row .sq-btn{flex:1;height:40px;font-size:13px;padding:0 12px}
+
+/* store */
+.store{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.store-card{overflow:hidden;display:flex;flex-direction:column}
+.store-art{height:200px;position:relative;overflow:hidden;border-bottom:1px solid var(--stroke)}
+.store-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.store-body h3{font-size:19px}
+.store-body p{color:var(--muted);font-size:14px;flex:1}
+.store-body .row{display:flex;gap:8px}
+.store-body .row .sq-btn{flex:1;height:42px;font-size:13px;padding:0 10px}
+
+/* support */
+.support{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.faq{display:grid;gap:10px}
+.faq details{border:1px solid var(--stroke);border-radius:20px;padding:18px 24px;background:rgba(255,255,255,.03)}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:Orbitron,sans-serif;color:var(--accent-2)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);font-size:14px;margin-top:10px}
+.support-box{padding:34px;display:flex;flex-direction:column;gap:12px}
+.support-box h3{font-size:22px}
+.support-box p{color:var(--muted);font-size:14px;margin-bottom:8px}
+.support-box .sq-btn{width:100%}
+
+/* media */
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.tile{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;font-weight:700;padding:14px 18px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(6,8,18,.55);border-top:1px solid var(--stroke);font-size:14px}
+.tile .play{position:absolute;right:14px;top:12px;z-index:2;font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.2em;color:var(--accent-2)}
+.media-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* community / signup */
+.signup{padding:56px;text-align:center;overflow:hidden}
+.signup h2{font-size:clamp(28px,4vw,46px);font-weight:900;margin:14px 0}
+.signup p{color:var(--muted);margin-bottom:28px}
+.signup form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.signup input{flex:1 1 260px;max-width:380px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.05);color:var(--text);font:inherit;outline:none;transition:border .3s,box-shadow .3s}
+.signup input:focus{border-color:var(--accent-2);box-shadow:inset 0 0 0 1px var(--accent-2)}
+.signup form .sq-btn{border-radius:999px}
+.signup .msg{margin-top:18px;min-height:24px;color:var(--accent-2);font-size:14px}
+
+footer{background:rgba(6,8,18,.7);border-top:1px solid var(--stroke);margin-top:40px}
+footer .wrap{padding-top:44px;padding-bottom:44px}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.foot-links button{flex:1 1 0;min-width:140px;height:52px;font-size:13px;color:var(--muted);border:1px solid var(--stroke);border-radius:999px;transition:background .3s,color .3s}
+.foot-links button:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:13px}
+.foot-bottom .logo{border:0;padding:0;font-size:18px}
+.socials{display:flex;gap:8px}
+.socials button{width:44px;height:44px;border:1px solid var(--stroke);border-radius:50%;font-size:12px;font-family:Orbitron,sans-serif;color:var(--muted);transition:color .3s,background .3s}
+.socials button:hover{color:#06101c;background:var(--accent-2)}
+
+/* toast */
+.toast{border-radius:999px;position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);z-index:80;padding:14px 22px;background:rgba(10,14,30,.85);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--accent-2);font-size:14px;transition:transform .5s var(--ease);max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- hover lift + white light (class .lift is added to interactive UI by JS) ---------- */
+.lift{position:relative;isolation:isolate;transition:translate .45s var(--ease),box-shadow .45s var(--ease),padding .4s var(--ease),background .4s,color .3s,border-color .3s,filter .3s}
+.lift::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.26),transparent 62%);opacity:0;transition:opacity .4s}
+.lift:hover{translate:0 -6px;box-shadow:0 26px 48px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.3)}
+.lift:hover::after{opacity:1}
+.lift:active{translate:0 -2px;transition-duration:.15s}
+
+/* ---------- reveal baseline (JS scrubs these in both directions) ---------- */
+[data-reveal]{opacity:0;will-change:transform,opacity,filter}
+[data-expand]{width:60%}
+
+@media (max-width:1000px){
+  .util-links:first-child{display:none}
+  .cats a{font-size:13px;padding:0 8px}
+  .head-cta .sq-btn.ghost{display:none}
+  .store{grid-template-columns:1fr}
+  .support{grid-template-columns:1fr}
+  .quick-bar a{font-size:13px}
+  .news a{grid-template-columns:1fr auto;gap:6px 14px}
+  .news .kind{display:none}
+  .news a time{grid-column:2;grid-row:1}
+}
+@media (max-width:760px){
+  .util{display:none}
+  .main-bar{grid-template-columns:auto 1fr;height:56px}
+  .head-cta{display:none}
+  .cats{overflow-x:auto;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cats a{flex:0 0 auto;padding:0 16px}
+  .logo{padding:0 16px;font-size:16px}
+  .hero-stage{padding-top:70px}
+  .hero-frame{width:92vw}
+  .expand{width:92%}
+  .section{padding:90px 0}
+  .wrap{padding:0 5vw}
+  .quick-bar{flex-wrap:wrap}
+  .quick-bar a{flex:1 1 33.33%;border-bottom:1px solid var(--stroke)}
+  .cat-bar{overflow-x:auto}
+  .cat-bar button{flex:0 0 auto;padding:0 20px}
+  .signup{padding:36px 22px}
+  .card-inner{height:320px}
+  .showcase-text{padding:24px}
+  .foot-links button{flex:1 1 50%}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1!important;transform:none!important;filter:none!important}
+  [data-expand]{width:100%!important}
+  .hero-frame{width:100%!important;border-radius:0!important}
+  .blob{animation:none}
+  .lift,.lift:hover{translate:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+</div>
+
+<header class="site-header" id="nav">
+  <div class="util">
+    <div class="util-inner">
+      <div class="util-links">
+        <a href="#news">공지사항</a><i></i>
+        <a href="#news">업데이트</a><i></i>
+        <a href="#support">고객센터</a><i></i>
+        <a href="#community">커뮤니티</a>
+      </div>
+      <div class="util-links">
+        <a href="#signup">로그인</a><i></i>
+        <a href="#signup">회원가입</a><i></i>
+        <a href="#top">KR</a><i></i>
+        <a href="#top">EN</a>
+      </div>
+    </div>
+  </div>
+  <div class="main-bar">
+    <a class="logo" href="#top">NOVA<span>ARC</span></a>
+    <nav class="cats">
+      <a href="#games">게임 소개</a>
+      <a href="#world">월드</a>
+      <a href="#news">뉴스</a>
+      <a href="#events">이벤트</a>
+      <a href="#store">스토어</a>
+      <a href="#media">미디어</a>
+      <a href="#support">고객지원</a>
+    </nav>
+    <div class="head-cta">
+      <a class="sq-btn ghost" href="#signup">사전 등록</a>
+      <a class="sq-btn primary" href="#top">지금 플레이</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero: frame expands to full width while scrolling down, shrinks back when scrolling up -->
+<section class="hero-track" id="top" data-hero>
+  <div class="hero-stage">
+    <div class="hero-frame glass" id="heroFrame">
+      <canvas class="fx" data-fx="grid"></canvas>
+      <div class="hero-content" id="heroContent">
+        <p class="eyebrow">SEASON 2026 · OPEN BETA</p>
+        <h1>NOVA ARC</h1>
+        <p class="lead">우주의 끝에서 펼쳐지는 차세대 액션 MMO. 지금 함께 참전하세요.</p>
+        <div class="cta">
+          <button class="btn primary" data-toast="게임 실행기를 준비 중입니다 (데모)">지금 플레이</button>
+          <button class="btn ghost" data-toast="PC 설치 파일 다운로드 (데모)">PC 다운로드</button>
+          <button class="btn ghost" data-toast="모바일 앱 다운로드 (데모)">모바일 다운로드</button>
+          <a class="btn ghost" href="#media">트레일러 보기</a>
+        </div>
+      </div>
+      <div class="scroll-hint">SCROLL</div>
+    </div>
+  </div>
+</section>
+
+<!-- Full-width quick action bar -->
+<div class="quick-bar">
+  <a href="#top"><small>FREE</small>무료 플레이</a>
+  <a href="#store"><small>PC</small>PC 다운로드</a>
+  <a href="#store"><small>MOBILE</small>모바일 다운로드</a>
+  <a href="#events"><small>CODE</small>쿠폰 등록</a>
+  <a href="#events"><small>EVENT</small>이벤트 응모</a>
+  <a href="#store"><small>SHOP</small>공식 굿즈</a>
+</div>
+
+<!-- Lineup -->
+<section class="section" id="games">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="tag">GAMES</span>
+        <h2>라인업</h2>
+        <p>장르의 경계를 허문 여섯 개의 세계</p>
+      </div>
+      <a class="more" href="#store">전체 게임 보기 →</a>
+    </div>
+  </div>
+  <div class="cat-bar" data-filter-bar="games" data-reveal>
+    <button class="active" data-filter="all">전체</button>
+    <button data-filter="racing">레이싱</button>
+    <button data-filter="action">액션</button>
+    <button data-filter="rpg">RPG</button>
+    <button data-filter="strategy">전략</button>
+    <button data-filter="puzzle">퍼즐</button>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <article class="card" data-reveal data-group="games" data-cat="racing">
+        <div class="card-inner glass" data-tilt>
+          <canvas class="fx" data-fx="orbs"></canvas>
+          <div class="card-body"><span class="tag">2026 · RACING</span><h3>STELLAR DRIFT</h3><p>우주 레이싱 · 중력을 거스르는 질주</p>
+            <div class="card-actions"><button class="sq-btn primary" data-toast="사전 예약 완료 (데모)">사전 예약</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
+        </div>
+      </article>
+      <article class="card" data-reveal data-group="games" data-cat="action">
+        <div class="card-inner glass" data-tilt>
+          <canvas class="fx" data-fx="particles"></canvas>
+          <div class="card-body"><span class="tag">2026 · ACTION</span><h3>ECHO RUNNER</h3><p>리듬 액션 · 소리를 따라 달려라</p>
+            <div class="card-actions"><button class="sq-btn primary" data-toast="무료 플레이 시작 (데모)">무료 플레이</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
+        </div>
+      </article>
+      <article class="card" data-reveal data-group="games" data-cat="rpg">
+        <div class="card-inner glass" data-tilt>
+          <canvas class="fx" data-fx="waves"></canvas>
+          <div class="card-body"><span class="tag">2027 · RPG</span><h3>VOID FORGE</h3><p>크래프팅 RPG · 허공에서 무기를 벼리다</p>
+            <div class="card-actions"><button class="sq-btn primary" data-toast="사전 등록 완료 (데모)">사전 등록</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
+        </div>
+      </article>
+      <article class="card" data-reveal data-group="games" data-cat="strategy">
+        <div class="card-inner glass" data-tilt>
+          <canvas class="fx" data-fx="grid"></canvas>
+          <div class="card-body"><span class="tag">2027 · STRATEGY</span><h3>PIXEL KNIGHTS</h3><p>실시간 전략 · 도트 왕국의 전쟁</p>
+            <div class="card-actions"><button class="sq-btn primary" data-toast="사전 등록 완료 (데모)">사전 등록</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
+        </div>
+      </article>
+      <article class="card" data-reveal data-group="games" data-cat="puzzle">
+        <div class="card-inner glass" data-tilt>
+          <canvas class="fx" data-fx="particles"></canvas>
+          <div class="card-body"><span class="tag">2026 · PUZZLE</span><h3>PRISM NOVA</h3><p>빛을 굴절시켜 길을 여는 퍼즐</p>
+            <div class="card-actions"><button class="sq-btn primary" data-toast="무료 플레이 시작 (데모)">무료 플레이</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
+        </div>
+      </article>
+      <article class="card" data-reveal data-group="games" data-cat="strategy">
+        <div class="card-inner glass" data-tilt>
+          <canvas class="fx" data-fx="waves"></canvas>
+          <div class="card-body"><span class="tag">2028 · TACTICS</span><h3>ORBIT TACTICS</h3><p>궤도 위에서 펼치는 턴제 전술</p>
+            <div class="card-actions"><button class="sq-btn primary" data-toast="사전 등록 완료 (데모)">사전 등록</button><button class="sq-btn ghost" data-toast="상세 페이지로 이동 (데모)">상세보기</button></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- World: expands as it enters, contracts as you scroll back up -->
+<section class="section" id="world">
+  <div class="wrap">
+    <div class="expand glass" data-expand>
+      <canvas class="fx" data-fx="waves"></canvas>
+      <div class="showcase-text">
+        <span class="tag">WORLD</span>
+        <h2>하나의 우주, 무한한 항로</h2>
+        <p>절차적으로 생성되는 성단과 실시간 경제가 살아 숨 쉬는 NOVA 유니버스. 당신의 선택이 우주의 지도를 바꿉니다.</p>
+        <div class="row">
+          <button class="sq-btn primary" data-toast="세계관 소개 영상 재생 (데모)">세계관 영상</button>
+          <button class="sq-btn ghost" data-toast="지도 보기 (데모)">월드맵 보기</button>
+          <button class="sq-btn line" data-toast="종족 정보 페이지로 이동 (데모)">종족 정보</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- News -->
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="tag">NEWS</span>
+        <h2>최신 소식</h2>
+      </div>
+      <a class="more" href="#news">전체 소식 보기 →</a>
+    </div>
+  </div>
+  <div class="cat-bar" data-filter-bar="news" data-reveal>
+    <button class="active" data-filter="all">전체</button>
+    <button data-filter="notice">공지</button>
+    <button data-filter="update">업데이트</button>
+    <button data-filter="event">이벤트</button>
+    <button data-filter="dev">개발 일지</button>
+  </div>
+  <div class="wrap">
+    <div class="news">
+      <a href="#news" data-reveal data-group="news" data-cat="update"><span class="kind">UPDATE</span><strong>시즌 2026 패치노트 — 신규 항로 '오로라 성단' 공개</strong><time>2026.12.01</time><span class="more" style="border:0">보기 →</span></a>
+      <a href="#news" data-reveal data-group="news" data-cat="notice"><span class="kind">NOTICE</span><strong>오픈 베타 서버 확장 및 신규 캐릭터 3종 추가 안내</strong><time>2026.11.24</time><span class="more" style="border:0">보기 →</span></a>
+      <a href="#news" data-reveal data-group="news" data-cat="event"><span class="kind">EVENT</span><strong>NOVA ARC × ECHO RUNNER 크로스오버 이벤트 안내</strong><time>2026.11.15</time><span class="more" style="border:0">보기 →</span></a>
+      <a href="#news" data-reveal data-group="news" data-cat="dev"><span class="kind">DEV LOG</span><strong>개발 일지 #12 — 사운드 디자인의 뒷이야기</strong><time>2026.11.03</time><span class="more" style="border:0">보기 →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Events -->
+<section class="section" id="events">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="tag">EVENTS</span>
+        <h2>진행 중인 이벤트</h2>
+        <p>쿠폰과 응모로 한정 보상을 받아 가세요</p>
+      </div>
+      <a class="more" href="#events">지난 이벤트 보기 →</a>
+    </div>
+    <div class="events">
+      <div class="event glass" data-reveal>
+        <span class="d-day">D-7</span>
+        <h3>연말 출석 체크</h3>
+        <p>매일 접속하면 희귀 강화석과 한정 칭호를 드립니다.</p>
+        <div class="row"><button class="sq-btn primary" data-toast="오늘 출석 보상 수령 (데모)">출석 체크</button><button class="sq-btn ghost" data-toast="이벤트 상세 (데모)">자세히</button></div>
+      </div>
+      <div class="event glass" data-reveal>
+        <span class="d-day">D-3</span>
+        <h3>신규 캐릭터 응모</h3>
+        <p>오로라 성단 신규 캐릭터 얼리 액세스 추첨 응모.</p>
+        <div class="row"><button class="sq-btn primary" data-toast="응모가 완료되었습니다 (데모)">응모하기</button><button class="sq-btn ghost" data-toast="이벤트 상세 (데모)">자세히</button></div>
+      </div>
+      <div class="event glass" data-reveal>
+        <span class="d-day">CODE</span>
+        <h3>기념 쿠폰 코드</h3>
+        <p>오픈 베타 기념 쿠폰을 입력하면 골드와 장비를 받을 수 있습니다.</p>
+        <div class="row"><button class="sq-btn primary" data-toast="쿠폰 입력창을 엽니다 (데모)">쿠폰 등록</button><button class="sq-btn ghost" data-toast="쿠폰 안내 (데모)">안내</button></div>
+      </div>
+      <div class="event glass" data-reveal>
+        <span class="d-day">COLLAB</span>
+        <h3>ECHO RUNNER 콜라보</h3>
+        <p>콜라보 스킨과 BGM을 기간 한정으로 만나보세요.</p>
+        <div class="row"><button class="sq-btn primary" data-toast="콜라보 이벤트 참여 (데모)">참여하기</button><button class="sq-btn ghost" data-toast="이벤트 상세 (데모)">자세히</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Store / downloads -->
+<section class="section" id="store">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="tag">STORE</span>
+        <h2>다운로드 & 스토어</h2>
+        <p>원하는 플랫폼에서 바로 시작하세요</p>
+      </div>
+    </div>
+    <div class="store">
+      <div class="store-card glass" data-reveal>
+        <div class="store-art"><canvas class="fx" data-fx="grid"></canvas></div>
+        <div class="store-body"><span class="tag">PC</span><h3>PC 클라이언트</h3><p>Windows 10 이상 · 권장 사양 GTX 1660 이상</p>
+          <div class="row"><button class="sq-btn primary" data-toast="PC 클라이언트 다운로드 시작 (데모)">다운로드</button><button class="sq-btn ghost" data-toast="사양 안내 (데모)">사양 보기</button></div></div>
+      </div>
+      <div class="store-card glass" data-reveal>
+        <div class="store-art"><canvas class="fx" data-fx="particles"></canvas></div>
+        <div class="store-body"><span class="tag">MOBILE</span><h3>모바일 앱</h3><p>Android · iOS 동시 지원, 클라우드 세이브 연동</p>
+          <div class="row"><button class="sq-btn primary" data-toast="모바일 앱 스토어로 이동 (데모)">앱 받기</button><button class="sq-btn ghost" data-toast="QR 코드 표시 (데모)">QR 코드</button></div></div>
+      </div>
+      <div class="store-card glass" data-reveal>
+        <div class="store-art"><canvas class="fx" data-fx="orbs"></canvas></div>
+        <div class="store-body"><span class="tag">SHOP</span><h3>공식 굿즈 샵</h3><p>아트북, 사운드트랙, 한정 피규어를 만나보세요.</p>
+          <div class="row"><button class="sq-btn primary" data-toast="굿즈 샵으로 이동 (데모)">샵 방문</button><button class="sq-btn ghost" data-toast="장바구니에 담김 (데모)">장바구니</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Support -->
+<section class="section" id="support">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="tag">SUPPORT</span>
+        <h2>고객지원</h2>
+      </div>
+      <a class="more" href="#support">FAQ 전체 보기 →</a>
+    </div>
+    <div class="support">
+      <div class="faq" data-reveal>
+        <details open><summary>게임 설치는 어떻게 하나요?</summary><p>공식 사이트의 PC 다운로드 버튼으로 설치 파일을 받아 실행하면 됩니다.</p></details>
+        <details><summary>계정을 잊어버렸어요.</summary><p>로그인 화면의 계정 찾기에서 가입한 이메일로 복구할 수 있습니다.</p></details>
+        <details><summary>쿠폰은 어디에 입력하나요?</summary><p>이벤트 섹션의 쿠폰 등록 버튼 또는 게임 내 설정 메뉴에서 입력할 수 있습니다.</p></details>
+        <details><summary>결제 취소 및 환불 기준은?</summary><p>구매 후 7일 이내, 게임 플레이 기록이 없을 경우 환불이 가능합니다.</p></details>
+      </div>
+      <div class="support-box glass" data-reveal>
+        <span class="tag">CONTACT</span>
+        <h3>문의가 더 필요하신가요?</h3>
+        <p>평일 10:00 – 18:00 (주말·공휴일 휴무)</p>
+        <button class="sq-btn primary" data-toast="1:1 문의 작성 창을 엽니다 (데모)">1:1 문의하기</button>
+        <button class="sq-btn ghost" data-toast="공지 알림을 구독했습니다 (데모)">공지 알림 구독</button>
+        <button class="sq-btn line" data-toast="고객센터 전화 연결 (데모)">고객센터 연결</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Media: looping canvas motion stands in for GIF / video clips -->
+<section class="section" id="media">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="tag">MEDIA</span>
+        <h2>모션 갤러리</h2>
+        <p>스크롤을 따라 움직이는 공식 비주얼</p>
+      </div>
+    </div>
+    <div class="media">
+      <figure class="tile glass" data-reveal data-tilt>
+        <canvas class="fx" data-fx="orbs"></canvas>
+        <span class="play">▶ LOOP</span>
+        <figcaption>Trailer · Nebula Flight</figcaption>
+      </figure>
+      <figure class="tile glass" data-reveal data-tilt>
+        <canvas class="fx" data-fx="particles"></canvas>
+        <span class="play">▶ LOOP</span>
+        <figcaption>Gameplay · Starfall</figcaption>
+      </figure>
+      <figure class="tile glass" data-reveal data-tilt>
+        <canvas class="fx" data-fx="grid"></canvas>
+        <span class="play">▶ LOOP</span>
+        <figcaption>Concept · Void Grid</figcaption>
+      </figure>
+    </div>
+    <div class="media-actions" data-reveal>
+      <button class="sq-btn primary" data-toast="전체 영상 목록 (데모)">전체 영상 보기</button>
+      <button class="sq-btn ghost" data-toast="배경화면 다운로드 (데모)">배경화면 다운로드</button>
+      <button class="sq-btn ghost" data-toast="스크린샷 갤러리 (데모)">스크린샷 보기</button>
+      <button class="sq-btn line" data-toast="OST 스트리밍 (데모)">OST 듣기</button>
+    </div>
+  </div>
+</section>
+
+<!-- Community / signup -->
+<section class="section" id="signup" style="padding-top:40px">
+  <div class="wrap">
+    <div class="glass signup" data-reveal>
+      <span class="tag">COMMUNITY</span>
+      <h2>지금 우주 원정대에 합류하세요</h2>
+      <p>사전 등록하면 한정 스킨과 오픈 베타 우선 참가권을 드립니다.</p>
+      <form id="signupForm">
+        <input type="email" required placeholder="이메일 주소">
+        <button class="sq-btn primary" type="submit">사전 등록</button>
+      </form>
+      <div class="msg" id="signupMsg"></div>
+      <div class="cta" style="margin-top:26px">
+        <button class="sq-btn ghost" data-toast="공식 포럼으로 이동 (데모)">공식 포럼</button>
+        <button class="sq-btn ghost" data-toast="공식 채널 입장 (데모)">공식 채널</button>
+        <button class="sq-btn ghost" data-toast="길드 모집 게시판 (데모)">길드 모집</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <button data-toast="고객센터 (데모)">고객센터</button>
+      <button data-toast="이용약관 (데모)">이용약관</button>
+      <button data-toast="개인정보처리방침 (데모)">개인정보처리방침</button>
+      <button data-toast="운영정책 (데모)">운영정책</button>
+      <button data-toast="청소년 보호정책 (데모)">청소년 보호정책</button>
+      <button data-toast="회사 소개 (데모)">회사 소개</button>
+    </div>
+    <div class="foot-bottom">
+      <div>
+        <span class="logo">NOVA<span>ARC</span></span>
+        <p style="margin-top:8px">© 2026 NOVA ARC Games. All rights reserved.</p>
+      </div>
+      <div class="socials">
+        <button data-toast="공식 유튜브 (데모)">YT</button>
+        <button data-toast="공식 X 계정 (데모)">X</button>
+        <button data-toast="공식 인스타그램 (데모)">IG</button>
+        <button data-toast="공식 디스코드 (데모)">DC</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeOutBack = t => { const c = 1.25; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const nav = document.getElementById('nav');
+  const hero = document.querySelector('[data-hero]');
+  const frame = document.getElementById('heroFrame');
+  const heroContent = document.getElementById('heroContent');
+  const reveals = [...document.querySelectorAll('[data-reveal]')];
+  const expands = [...document.querySelectorAll('[data-expand]')];
+
+  /* ---- Hero: width + corner radius scrubbed by scroll position (reverses on scroll up) ---- */
+  function updateHero() {
+    const travel = hero.offsetHeight - innerHeight;
+    const p = clamp(-hero.getBoundingClientRect().top / travel);
+    const e = easeOut(p);
+    frame.style.width = (72 + 28 * e) + 'vw';
+    frame.style.borderRadius = (40 * (1 - e)) + 'px';
+    heroContent.style.transform = `translateY(${-30 * e}px) scale(${1 + 0.06 * e})`;
+    heroContent.style.opacity = String(1 - 0.35 * e);
+  }
+
+  /* ---- Reveal: fade + rise + soft pop while entering, exact reverse while leaving ---- */
+  function updateReveals() {
+    const vh = innerHeight;
+    const start = vh * 0.95, end = vh * 0.45;
+    for (const el of reveals) {
+      const top = el.getBoundingClientRect().top;
+      const p = clamp((start - top) / (start - end));
+      const e = easeOut(p);
+      const pop = clamp(easeOutBack(p), 0, 1.06);
+      el.style.opacity = e.toFixed(3);
+      el.style.transform = `translate3d(0,${((1 - e) * 90).toFixed(1)}px,0) scale(${(0.9 + 0.1 * pop).toFixed(4)})`;
+      el.style.filter = `blur(${((1 - e) * 10).toFixed(2)}px)`;
+    }
+  }
+
+  /* ---- Expand: width grows as the block travels into view, shrinks back when scrolled up ---- */
+  function updateExpands() {
+    const vh = innerHeight;
+    for (const el of expands) {
+      const top = el.getBoundingClientRect().top;
+      const p = clamp((vh - top) / (vh * 0.7));
+      const e = easeOut(p);
+      el.style.width = (60 + 40 * e) + '%';
+      el.style.borderRadius = (24 + 12 * (1 - e)) + 'px';
+    }
+  }
+
+  let queued = false;
+  function update() {
+    queued = false;
+    nav.classList.toggle('scrolled', scrollY > 60);
+    if (reduce) return;
+    updateHero();
+    updateReveals();
+    updateExpands();
+  }
+  function requestUpdate() {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }
+  addEventListener('scroll', requestUpdate, { passive: true });
+  addEventListener('resize', requestUpdate);
+  update();
+
+  /* ---- Category filters (games / news) ---- */
+  document.querySelectorAll('[data-filter-bar]').forEach(bar => {
+    const group = bar.dataset.filterBar;
+    const items = document.querySelectorAll(`[data-group="${group}"]`);
+    const buttons = [...bar.querySelectorAll('button')];
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.toggle('active', b === btn));
+      const f = btn.dataset.filter;
+      items.forEach(it => it.classList.toggle('hide', f !== 'all' && it.dataset.cat !== f));
+      requestUpdate();
+    }));
+  });
+
+  /* ---- Canvas motion loops (GIF-like). Replace with <img>/<video> if you have real GIF/MP4 assets. ---- */
+  const drawers = {
+    grid(ctx, w, h, t) {
+      ctx.clearRect(0, 0, w, h);
+      const step = 48, off = (t * 18) % step;
+      ctx.strokeStyle = 'rgba(139,107,255,.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = -off; x < w; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+      for (let y = -off; y < h; y += step) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+      ctx.stroke();
+      const gy = ((t * 90) % (h + 200)) - 100;
+      const g = ctx.createLinearGradient(0, gy - 100, 0, gy + 100);
+      g.addColorStop(0, 'rgba(34,228,255,0)');
+      g.addColorStop(.5, 'rgba(34,228,255,.35)');
+      g.addColorStop(1, 'rgba(34,228,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, gy - 100, w, 200);
+    },
+    orbs(ctx, w, h, t) {
+      ctx.clearRect(0, 0, w, h);
+      const cols = ['139,107,255', '34,228,255', '255,107,214'];
+      for (let i = 0; i < 3; i++) {
+        const x = w * (.5 + .35 * Math.sin(t * .6 + i * 2.1));
+        const y = h * (.5 + .3 * Math.cos(t * .5 + i * 1.7));
+        const r = Math.min(w, h) * (.35 + .05 * Math.sin(t + i));
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${cols[i]},.85)`);
+        g.addColorStop(1, `rgba(${cols[i]},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+    },
+    waves(ctx, w, h, t) {
+      ctx.clearRect(0, 0, w, h);
+      for (let k = 0; k < 5; k++) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 8) {
+          const y = h * (.3 + .08 * k) + Math.sin(x * .01 + t * (1 + k * .3) + k) * h * .06;
+          if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        }
+        ctx.strokeStyle = `hsla(${200 + k * 30},100%,70%,${(.25 + .1 * k).toFixed(2)})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    },
+    particles(ctx, w, h, t) {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < 70; i++) {
+        const seed = i * 127.1;
+        const x = w * ((Math.sin(seed) * .5 + .5 + t * .03 * (.3 + (i % 5) * .1)) % 1);
+        const y = h * (Math.cos(seed * 1.3) * .5 + .5) + Math.sin(t + i) * 6;
+        ctx.fillStyle = `rgba(255,255,255,${(.3 + .5 * Math.abs(Math.sin(t + i))).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1 + (i % 4) * .8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  };
+
+  const canvases = [...document.querySelectorAll('canvas[data-fx]')];
+  const visible = new Set();
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    en.isIntersecting ? visible.add(en.target) : visible.delete(en.target);
+  }));
+  const ro = new ResizeObserver(entries => entries.forEach(en => sizeCanvas(en.target)));
+
+  function sizeCanvas(c) {
+    const d = Math.min(2, devicePixelRatio || 1);
+    const w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) return;
+    c.width = w * d;
+    c.height = h * d;
+    c._d = d;
+  }
+  canvases.forEach(c => { sizeCanvas(c); io.observe(c); ro.observe(c); });
+
+  function loop(now) {
+    const t = now / 1000;
+    for (const c of visible) {
+      const d = c._d || 1;
+      const ctx = c.getContext('2d');
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      drawers[c.dataset.fx]?.(ctx, c.width / d, c.height / d, t);
+    }
+    requestAnimationFrame(loop);
+  }
+  if (!reduce) requestAnimationFrame(loop);
+
+  /* ---- Tilt + light follow for glass cards ---- */
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      el.style.transform = `perspective(900px) rotateX(${((.5 - y) * 8).toFixed(2)}deg) rotateY(${((x - .5) * 10).toFixed(2)}deg)`;
+      el.style.setProperty('--mx', (x * 100) + '%');
+      el.style.setProperty('--my', (y * 100) + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
+
+  /* ---- Hover lift + white light for interactive UI (same glow as lineup cards) ---- */
+  const LIFT = '.btn,.sq-btn,.quick-bar a,.event,.store-card,.news a,.faq details,.support-box,.tile,.signup,.socials button,.foot-links button,.media-actions button';
+  document.querySelectorAll(LIFT).forEach(el => {
+    if (!el.closest('.site-header')) el.classList.add('lift');
+  });
+  document.addEventListener('pointermove', e => {
+    const el = e.target.closest ? e.target.closest('.lift') : null;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  /* ---- Toast for demo buttons ---- */
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  document.querySelectorAll('[data-toast]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      showToast(btn.dataset.toast);
+    });
+  });
+
+  /* ---- Signup demo ---- */
+  document.getElementById('signupForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('signupMsg').textContent = '사전 등록이 접수되었습니다. (데모)';
+    e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>
